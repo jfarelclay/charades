@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Charades</title>
+<meta name="description" content="Charades words: built-in word banks, your own banks, and QR codes to share them.">
+<meta name="theme-color" content="#2a1566">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Charades">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/1320x2868.png">
+<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/1290x2796.png">
+<link rel="apple-touch-startup-image" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/1260x2736.png">
+<link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/1206x2622.png">
+<link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/1179x2556.png">
+<link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/1284x2778.png">
+<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/1170x2532.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/1125x2436.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="splash/828x1792.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="splash/750x1334.png">
+<style>
+:root{--bg:#1b0d44;--panel:#2a1566;--panel2:#35207a;--line:#4a3594;--ink:#fff;--mute:#b9addf;--gold:#ffd23f;--green:#22c97a;--red:#ff5d6c;--pink:#ff7ab6;
+  --st:env(safe-area-inset-top);--sb:env(safe-area-inset-bottom)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);overscroll-behavior:none}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;-webkit-user-select:none;user-select:none;-webkit-text-size-adjust:100%}
+input,textarea,select{-webkit-user-select:text;user-select:text}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+.view{position:fixed;inset:0;display:none;flex-direction:column;padding:calc(var(--st) + 8px) 16px calc(var(--sb) + 14px)}
+.view.on{display:flex}
+.scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;margin:0 -16px;padding:0 16px 24px}
+.bar{display:flex;align-items:center;gap:8px;min-height:48px;margin-bottom:6px}
+.bar h2{flex:1;margin:0;font-size:20px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--panel);flex:none}
+.ib svg,.btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.btn{min-height:52px;border-radius:16px;padding:0 18px;font-weight:700;font-size:17px;background:var(--panel2);display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.gold{background:var(--gold);color:#22104f}
+.btn.green{background:var(--green);color:#062b18}
+.btn.red{background:var(--red);color:#3a0710}
+.btn.ghost{background:transparent;border:2px solid var(--line)}
+.btn.sm{min-height:40px;font-size:15px;padding:0 14px;border-radius:12px}
+.btn:active,.ib:active{transform:scale(.97);filter:brightness(1.1)}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.mute{color:var(--mute)}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.card{background:var(--panel);border-radius:18px;padding:14px 16px}
+
+/* home */
+#home{justify-content:space-between}
+.logo{margin:4vh auto 0;text-align:center}
+.logo img{width:96px;height:96px;border-radius:24px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.logo h1{margin:12px 0 2px;font-size:40px;letter-spacing:-.5px;font-weight:900}
+.homebtns{display:flex;flex-direction:column;gap:12px}
+.homebtns .btn.big{min-height:76px;font-size:22px;border-radius:22px}
+.pool{display:flex;align-items:center;gap:12px;width:100%;text-align:left}
+.pool b{font-size:28px;color:var(--gold)}
+.pool .chev{margin-left:auto;color:var(--mute);font-size:26px}
+
+/* banks */
+.cluster{margin-top:14px;background:var(--panel);border-radius:18px;overflow:hidden}
+.chead{display:flex;align-items:center;gap:8px;padding:10px 12px 10px 6px}
+.chead .name{flex:1;display:flex;align-items:center;gap:6px;text-align:left;min-height:44px}
+.chead .name .t{font-weight:800;font-size:18px}
+.chead .name .n{color:var(--mute);font-size:13px;font-weight:600}
+.chead .tw{transition:transform .2s;color:var(--mute)}
+.cluster.closed .tw{transform:rotate(-90deg)}
+.cluster.closed .blist{display:none}
+.blist{border-top:1px solid var(--line)}
+.brow{display:flex;align-items:center;gap:10px;padding:6px 12px 6px 16px;border-bottom:1px solid rgba(255,255,255,.06)}
+.brow:last-child{border-bottom:0}
+.brow .open{flex:1;text-align:left;min-height:48px;display:flex;flex-direction:column;justify-content:center}
+.brow .open .t{font-weight:650}
+.brow .open .n{color:var(--mute);font-size:13px}
+.tag{display:inline-block;font-size:11px;font-weight:800;background:var(--pink);color:#3d0420;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+.sw{position:relative;width:54px;height:32px;flex:none}
+.sw input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;z-index:1}
+.sw span{position:absolute;inset:0;border-radius:99px;background:#5a4a9a;transition:.2s}
+.sw span::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:.2s}
+.sw input:checked+span{background:var(--green)}
+.sw input:checked+span::after{transform:translateX(22px)}
+.sw input:indeterminate+span{background:#b98a1c}
+.sw input:indeterminate+span::after{transform:translateX(11px)}
+.foot{margin-top:18px;display:flex;flex-direction:column;gap:10px}
+
+/* bank detail + edit */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chip{background:var(--panel2);border-radius:10px;padding:7px 10px;font-size:15px}
+.chip.used{opacity:.45;text-decoration:line-through}
+label.f{display:block;margin:14px 0 6px;font-weight:700;color:var(--mute);font-size:14px}
+input.t,textarea.t,select.t{width:100%;background:var(--panel);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:12px 14px;font:inherit;font-size:17px;outline:none}
+input.t:focus,textarea.t:focus{border-color:var(--gold)}
+textarea.t{min-height:240px;resize:vertical;line-height:1.45}
+
+/* word card */
+.wordwrap{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:stretch;min-height:0;padding:8px 0}
+.word{position:relative;background:var(--gold);color:#22104f;border-radius:28px;min-height:44vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 20px;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.35);width:100%}
+.word .w{font-weight:900;line-height:1.05;letter-spacing:-.5px;word-break:break-word;hyphens:auto}
+.word .cat{position:absolute;top:16px;left:0;right:0;font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:1px;opacity:.6}
+.word .hint{position:absolute;bottom:14px;left:0;right:0;font-size:13px;font-weight:700;opacity:.55}
+.word.hidden .w,.word.hidden .cat{visibility:hidden}
+.word.hidden::after{content:"Tap to see the word";position:absolute;inset:0;display:grid;place-items:center;font-weight:900;font-size:26px;background:var(--panel2);color:#fff;border-radius:28px}
+.word.pop{animation:pop .22s ease}
+@keyframes pop{from{transform:scale(.94);opacity:.3}to{transform:none;opacity:1}}
+.word.empty{background:var(--panel)}
+.word.empty .w{color:#fff;font-size:24px}
+.timer{display:flex;align-items:center;gap:12px;min-height:44px}
+.timer .bar2{flex:1;height:12px;border-radius:99px;background:var(--panel);overflow:hidden}
+.timer .fill{height:100%;width:100%;background:var(--green);border-radius:99px;transition:width .25s linear,background .3s}
+.timer .s{font-weight:900;font-size:26px;min-width:52px;text-align:right;font-variant-numeric:tabular-nums}
+.timer.low .fill{background:var(--red)}.timer.low .s{color:var(--red)}
+.counts{display:flex;justify-content:center;gap:18px;font-weight:800;margin:6px 0 2px}
+.counts .g{color:var(--green)}.counts .k{color:var(--mute)}
+
+/* game */
+.teams{display:flex;flex-direction:column;gap:8px}
+.team{display:flex;align-items:center;gap:10px;background:var(--panel);border-radius:16px;padding:10px 12px}
+.team.cur{outline:3px solid var(--gold)}
+.team .nm{flex:1;font-weight:800;font-size:18px}
+.team .sc{font-weight:900;font-size:28px;color:var(--gold);min-width:40px;text-align:right}
+.team input{flex:1;background:transparent;border:0;color:#fff;font:inherit;font-weight:800;font-size:18px;outline:none;min-width:0}
+.bigname{font-size:44px;font-weight:900;text-align:center;margin:3vh 0 6px;line-height:1.05}
+.sumlist{display:flex;flex-direction:column;gap:6px}
+.sumitem{display:flex;align-items:center;gap:10px;background:var(--panel);border-radius:14px;padding:12px 14px;text-align:left;width:100%}
+.sumitem .mk{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:900;flex:none}
+.sumitem.ok .mk{background:var(--green);color:#062b18}
+.sumitem.no .mk{background:#5a4a9a}
+.sumitem.no .tx{opacity:.6}
+.seg{display:flex;background:var(--panel);border-radius:14px;padding:4px;gap:4px}
+.seg button{flex:1;min-height:42px;border-radius:10px;font-weight:700}
+.seg button.on{background:var(--gold);color:#22104f}
+
+/* sheets (QR, import) */
+.sheet{position:fixed;inset:0;z-index:50;background:rgba(8,3,25,.7);display:none;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.sheet .in{background:var(--panel);width:100%;max-width:520px;border-radius:26px 26px 0 0;padding:18px 18px calc(var(--sb) + 18px);max-height:92vh;overflow-y:auto}
+.sheet h3{margin:4px 0 4px;font-size:22px}
+.qrbox{background:#fff;border-radius:18px;padding:14px;margin:14px auto;width:min(82vw,340px);aspect-ratio:1}
+.qrbox canvas{width:100%;height:100%;display:block;image-rendering:pixelated}
+.qrnav{display:flex;align-items:center;justify-content:center;gap:16px;font-weight:800}
+
+/* scanner */
+#scan{background:#000;padding:0}
+#scan video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#scan .frame{position:absolute;left:50%;top:44%;width:min(70vw,320px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:24px;box-shadow:0 0 0 100vmax rgba(0,0,0,.5);border:3px solid var(--gold)}
+#scan .top{position:absolute;top:calc(var(--st) + 8px);left:16px;right:16px;display:flex;align-items:center;gap:10px;z-index:2}
+#scan .top h2{flex:1;margin:0;font-size:20px}
+#scan .msg{position:absolute;left:16px;right:16px;top:calc(44% + min(35vw,160px) + 22px);text-align:center;font-weight:700;z-index:2;text-shadow:0 1px 4px #000}
+#scan .bottom{position:absolute;left:16px;right:16px;bottom:calc(var(--sb) + 16px);display:flex;gap:10px;z-index:2}
+#scan .bottom .btn{flex:1;background:rgba(255,255,255,.16);backdrop-filter:blur(8px)}
+
+.toast{position:fixed;left:50%;top:calc(var(--st) + 64px);transform:translateX(-50%) translateY(-16px);background:#fff;color:#22104f;font-weight:700;padding:12px 18px;border-radius:14px;opacity:0;transition:.25s;z-index:80;max-width:90vw;text-align:center;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%)}
+
+#splash{position:fixed;inset:0;z-index:9999;background:#2a1566;display:none;transition:opacity .35s ease}
+@media (display-mode:standalone){#splash{display:block}}
+#splash.gone{opacity:0;pointer-events:none}
+#splash img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.upd-banner{position:fixed;top:calc(env(safe-area-inset-top) + 10px);left:50%;transform:translateX(-50%);z-index:9998;width:max-content;max-width:92vw;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:#111;color:#fff;font-family:inherit;font-weight:600;font-size:15px;line-height:1;display:inline-flex;align-items:center;gap:8px;box-shadow:0 8px 24px rgba(0,0,0,.35);cursor:pointer}
+.upd-banner svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+</style>
+</head>
+<body>
+<div id="splash" aria-hidden="true"><picture><source media="(device-width: 440px) and (device-height: 956px)" srcset="splash/1320x2868.png"><source media="(device-width: 430px) and (device-height: 932px)" srcset="splash/1290x2796.png"><source media="(device-width: 420px) and (device-height: 912px)" srcset="splash/1260x2736.png"><source media="(device-width: 402px) and (device-height: 874px)" srcset="splash/1206x2622.png"><source media="(device-width: 393px) and (device-height: 852px)" srcset="splash/1179x2556.png"><source media="(device-width: 428px) and (device-height: 926px)" srcset="splash/1284x2778.png"><source media="(device-width: 390px) and (device-height: 844px)" srcset="splash/1170x2532.png"><source media="(device-width: 375px) and (device-height: 812px)" srcset="splash/1125x2436.png"><source media="(device-width: 414px) and (device-height: 896px)" srcset="splash/828x1792.png"><source media="(device-width: 375px) and (device-height: 667px)" srcset="splash/750x1334.png"><img src="splash/1179x2556.png" alt=""></picture></div>
+
+<!-- HOME -->
+<section class="view on" id="home">
+  <div class="logo"><img src="icon-192.png" alt=""><h1>Charades</h1><div class="mute">Act it out. No talking.</div></div>
+  <div class="homebtns">
+    <button class="card pool" id="goBanks"><b id="poolN">0</b><span><span style="font-weight:800">words ready</span><br><span class="mute" id="poolSub"></span></span><span class="chev">›</span></button>
+    <button class="btn gold big" id="goQuick">Draw a word</button>
+    <button class="btn big" id="goGame">Team game</button>
+    <div class="row">
+      <button class="btn ghost" id="goScan"><svg viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 12h8"/></svg>Scan QR</button>
+      <button class="btn ghost" id="goSettings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</button>
+    </div>
+  </div>
+</section>
+
+<!-- WORD BANKS -->
+<section class="view" id="banks">
+  <div class="bar">
+    <button class="ib back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <h2>Word banks</h2>
+    <button class="ib" id="bScan" aria-label="Scan a QR code"><svg viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 12h8"/></svg></button>
+    <button class="ib" id="bNew" aria-label="New word bank"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+  </div>
+  <div class="mute" id="banksSum" style="font-size:14px"></div>
+  <div class="scroll" id="clusters"></div>
+</section>
+
+<!-- ONE BANK -->
+<section class="view" id="bank">
+  <div class="bar">
+    <button class="ib back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <h2 id="bkName"></h2>
+    <label class="sw"><input type="checkbox" id="bkOn"><span></span></label>
+  </div>
+  <div class="scroll">
+    <div class="mute" id="bkMeta"></div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn sm" id="bkShare"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h3v-3"/></svg>Share QR</button>
+      <button class="btn sm" id="bkEdit">Edit</button>
+    </div>
+    <div class="chips" id="bkWords"></div>
+    <div class="foot"><button class="btn sm ghost" id="bkDel" style="color:var(--red)">Delete this bank</button></div>
+  </div>
+</section>
+
+<!-- EDIT BANK -->
+<section class="view" id="edit">
+  <div class="bar">
+    <button class="ib back" aria-label="Cancel"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    <h2 id="edTitle">New word bank</h2>
+    <button class="btn sm gold" id="edSave">Save</button>
+  </div>
+  <div class="scroll">
+    <label class="f" for="edName">Name</label>
+    <input class="t" id="edName" maxlength="40" placeholder="e.g. Our inside jokes">
+    <label class="f" for="edCluster">Cluster</label>
+    <input class="t" id="edCluster" maxlength="30" list="clusterList" placeholder="e.g. Family night">
+    <datalist id="clusterList"></datalist>
+    <label class="f" for="edWords">Words: one per line (or separated by commas)</label>
+    <textarea class="t" id="edWords" placeholder="Riding a unicycle&#10;Grandma's lasagna&#10;Parallel parking"></textarea>
+    <div class="mute" id="edCount" style="margin-top:6px;font-size:14px"></div>
+  </div>
+</section>
+
+<!-- QUICK DRAW -->
+<section class="view" id="quick">
+  <div class="bar">
+    <button class="ib back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <h2>Draw a word</h2>
+    <button class="btn sm" id="qTimerBtn">Timer</button>
+  </div>
+  <div class="timer" id="qTimer" style="display:none"><div class="bar2"><div class="fill"></div></div><div class="s">60</div></div>
+  <div class="wordwrap"><button class="word" id="qCard"><div class="cat"></div><div class="w"></div><div class="hint"></div></button></div>
+  <div class="row">
+    <button class="btn" id="qPrev" style="flex:.45" aria-label="Previous word"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <button class="btn gold" id="qNext" style="min-height:64px;font-size:20px">Next word</button>
+  </div>
+</section>
+
+<!-- TEAM GAME: setup / turn / round / summary / final -->
+<section class="view" id="gsetup">
+  <div class="bar">
+    <button class="ib back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <h2>Team game</h2>
+  </div>
+  <div class="scroll">
+    <label class="f">Teams</label>
+    <div class="teams" id="gsTeams"></div>
+    <div class="row" style="margin-top:8px"><button class="btn sm ghost" id="gsAdd">+ Add team</button></div>
+    <label class="f">Time per turn</label>
+    <div class="seg" id="gsTime"></div>
+    <label class="f">Play until</label>
+    <div class="seg" id="gsGoal"></div>
+  </div>
+  <button class="btn gold" id="gsStart" style="min-height:64px;font-size:20px">Start game</button>
+</section>
+
+<section class="view" id="gturn">
+  <div class="bar">
+    <button class="ib" id="gtExit" aria-label="End game"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    <h2 id="gtRound"></h2>
+  </div>
+  <div class="scroll">
+    <div class="mute" style="text-align:center;margin-top:2vh;font-weight:700">Pass the phone to the actor from</div>
+    <div class="bigname" id="gtName"></div>
+    <div class="mute" style="text-align:center;margin-bottom:18px" id="gtGoal"></div>
+    <div class="teams" id="gtTeams"></div>
+  </div>
+  <button class="btn gold" id="gtGo" style="min-height:72px;font-size:22px">Start turn</button>
+</section>
+
+<section class="view" id="ground">
+  <div class="bar">
+    <button class="ib" id="grPause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button>
+    <div class="timer" id="grTimer" style="flex:1"><div class="bar2"><div class="fill"></div></div><div class="s">60</div></div>
+  </div>
+  <div class="counts"><span class="g" id="grGot">0 got</span><span class="k" id="grSkip">0 skipped</span></div>
+  <div class="wordwrap"><button class="word" id="grCard"><div class="cat"></div><div class="w"></div><div class="hint"></div></button></div>
+  <div class="row">
+    <button class="btn red" id="grSkipB" style="min-height:72px;font-size:20px">Skip</button>
+    <button class="btn green" id="grGotB" style="min-height:72px;font-size:20px">Got it!</button>
+  </div>
+</section>
+
+<section class="view" id="gsum">
+  <div class="bar"><h2 id="gsmTitle">Time's up!</h2></div>
+  <div class="mute" style="margin-bottom:10px">Tap a word to fix the score.</div>
+  <div class="scroll"><div class="sumlist" id="gsmList"></div></div>
+  <button class="btn gold" id="gsmNext" style="min-height:64px;font-size:20px">Next</button>
+</section>
+
+<section class="view" id="gfinal">
+  <div class="scroll">
+    <div style="text-align:center;font-size:64px;margin-top:4vh">🏆</div>
+    <div class="bigname" id="gfName"></div>
+    <div class="teams" id="gfTeams" style="margin-top:20px"></div>
+  </div>
+  <div class="row"><button class="btn" id="gfHome">Home</button><button class="btn gold" id="gfAgain">Play again</button></div>
+</section>
+
+<!-- SETTINGS -->
+<section class="view" id="settings">
+  <div class="bar">
+    <button class="ib back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <h2>Settings</h2>
+  </div>
+  <div class="scroll">
+    <div class="card" style="display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;align-items:center;gap:12px"><div style="flex:1"><b>No repeats</b><div class="mute" style="font-size:14px">Skip words you've already had until every word has been used</div></div><label class="sw"><input type="checkbox" id="stNoRep"><span></span></label></div>
+      <div style="display:flex;align-items:center;gap:12px"><div style="flex:1"><b>Show the category</b><div class="mute" style="font-size:14px">Shows “Movies”, “Animals”… above the word</div></div><label class="sw"><input type="checkbox" id="stCat"><span></span></label></div>
+      <div style="display:flex;align-items:center;gap:12px"><div style="flex:1"><b>Hide each new word</b><div class="mute" style="font-size:14px">Tap the card to peek, so nobody else sees it</div></div><label class="sw"><input type="checkbox" id="stHide"><span></span></label></div>
+      <div style="display:flex;align-items:center;gap:12px"><div style="flex:1"><b>Sounds &amp; buzz</b><div class="mute" style="font-size:14px">Ticks for the last 5 seconds and a buzzer</div></div><label class="sw"><input type="checkbox" id="stSound"><span></span></label></div>
+    </div>
+    <label class="f">Draw-a-word timer</label>
+    <div class="seg" id="stQTime"></div>
+    <div class="foot">
+      <button class="btn ghost" id="stResetUsed">Bring back used words</button>
+      <button class="btn ghost" id="stResetBanks">Restore built-in banks to default on/off</button>
+    </div>
+    <label class="f">About</label>
+    <div class="card mute" style="font-size:14px;line-height:1.5">
+      Share a word bank by tapping it and choosing <b>Share QR</b>. On another phone, open Charades and tap <b>Scan QR</b>. A phone camera also opens the code as a link to this app.<br><br>
+      Version <span id="appV"></span> · <button id="bUpd" style="text-decoration:underline;color:var(--gold)">Check for updates</button> <span id="updMsg"></span>
+    </div>
+  </div>
+</section>
+
+<!-- SCANNER -->
+<section class="view" id="scan">
+  <video id="scVideo" playsinline muted></video>
+  <div class="frame"></div>
+  <div class="top"><button class="ib" id="scClose" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button><h2>Scan a word bank</h2></div>
+  <div class="msg" id="scMsg">Point at a Charades QR code</div>
+  <div class="bottom">
+    <button class="btn" id="scPhoto">From photo</button>
+    <button class="btn" id="scPaste">Paste link</button>
+  </div>
+  <input type="file" accept="image/*" id="scFile" hidden>
+</section>
+
+<!-- SHARE SHEET -->
+<div class="sheet" id="share"><div class="in">
+  <h3 id="shTitle"></h3>
+  <div class="mute" id="shSub"></div>
+  <div class="qrbox"><canvas id="shCanvas"></canvas></div>
+  <div class="qrnav" id="shNav"><button class="ib" id="shPrev" aria-label="Previous code"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><span id="shPart"></span><button class="ib" id="shNextP" aria-label="Next code"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
+  <div class="mute" style="text-align:center;font-size:14px;margin:10px 0 14px">Scan it with <b>Scan QR</b> in Charades on another phone.</div>
+  <div class="row"><button class="btn" id="shCopy">Copy link</button><button class="btn gold" id="shDone">Done</button></div>
+</div></div>
+
+<!-- IMPORT SHEET -->
+<div class="sheet" id="imp"><div class="in">
+  <h3>Add word banks?</h3>
+  <div class="mute" id="impSub"></div>
+  <div id="impList" style="display:flex;flex-direction:column;gap:8px;margin:14px 0"></div>
+  <div class="row"><button class="btn" id="impNo">Cancel</button><button class="btn gold" id="impYes">Add</button></div>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<script>window.BUILD = '__BUILD__';</script>
+<script src="vendor/qrcode.js"></script>
+<script src="js/words.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
