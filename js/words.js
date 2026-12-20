@@ -40,22 +40,39 @@ const DEFAULT_BANKS = [
     'Ski lift', 'Water park', 'Museum', 'Bakery', 'Construction site', 'Fire station', 'Pirate ship',
     'Submarine', 'Treehouse', 'Concert', 'Classroom', 'Parking lot'] },
 
-  // ---------- Movies & characters ----------
-  { id: 'movies', cluster: 'Movies & characters', name: 'Movies', on: true, words: [
+  // ---------- Movies, TV & books ----------
+  { id: 'movies', cluster: 'Movies, TV & books', name: 'Movies', on: true, words: [
     'Titanic', 'Jaws', 'Star Wars', 'The Lion King', 'Frozen', 'Toy Story', 'Jurassic Park', 'Finding Nemo',
     'Home Alone', 'Ghostbusters', 'The Wizard of Oz', 'Back to the Future', 'Harry Potter', 'E.T.', 'Shrek',
     'Rocky', 'Spider-Man', 'Batman', 'Mary Poppins', 'The Little Mermaid', 'Up', 'Cars', 'Moana',
     'Ratatouille', 'Grease', 'King Kong', 'Jumanji', 'The Karate Kid', 'Top Gun', 'Pirates of the Caribbean',
     'Indiana Jones', 'The Matrix', 'Despicable Me', 'Beauty and the Beast', 'Elf', 'Free Willy', 'Inside Out',
     'Coco', 'Mrs. Doubtfire'] },
-  { id: 'characters', cluster: 'Movies & characters', name: 'Famous characters', on: true, words: [
+  { id: 'characters', cluster: 'Movies, TV & books', name: 'Famous characters', on: true, words: [
     'Superman', 'Darth Vader', 'Cinderella', 'Mickey Mouse', 'SpongeBob', 'Pinocchio', 'Peter Pan',
     'Captain Hook', 'Dracula', "Frankenstein's monster", 'Sherlock Holmes', 'Robin Hood', 'Tarzan',
     'Wonder Woman', 'The Hulk', 'Mario', 'Pac-Man', 'Yoda', 'Elsa', 'Buzz Lightyear', 'Winnie the Pooh',
     'The Grinch', 'Scooby-Doo', 'Tinker Bell', 'Godzilla', 'Popeye', 'Zorro', 'Willy Wonka', 'Captain America',
     'Thor', 'Iron Man', 'Easter Bunny', 'Tooth Fairy', 'Pikachu', 'Sonic the Hedgehog', 'Homer Simpson',
     'Big Bad Wolf'] },
-  { id: 'tales', cluster: 'Movies & characters', name: 'Fairy tales & legends', on: false, words: [
+  { id: 'tv', cluster: 'Movies, TV & books', name: 'TV shows', on: true, words: [
+    'Friends', 'The Simpsons', 'Stranger Things', 'Game of Thrones', 'The Office', 'Breaking Bad', 'Seinfeld',
+    'SpongeBob SquarePants', 'Sesame Street', 'Doctor Who', 'Star Trek', 'Survivor', 'Jeopardy!',
+    'Wheel of Fortune', 'American Idol', 'The Walking Dead', 'Grey\'s Anatomy', 'Squid Game', 'The Mandalorian',
+    'Bluey', 'Peppa Pig', 'Scooby-Doo, Where Are You!', 'The Muppet Show', 'Family Guy', 'South Park',
+    'Gilligan\'s Island', 'Baywatch', 'Lost', 'The Crown', 'Wednesday', 'Ted Lasso', 'Modern Family',
+    'How I Met Your Mother', 'The Big Bang Theory', 'MasterChef', 'The Great British Bake Off', 'Shark Tank',
+    'Pokémon', 'Sherlock', 'Cheers'] },
+  { id: 'books', cluster: 'Movies, TV & books', name: 'Books', on: true, words: [
+    'The Cat in the Hat', 'Green Eggs and Ham', 'The Very Hungry Caterpillar', 'Where the Wild Things Are',
+    'Charlotte\'s Web', 'Alice in Wonderland', 'The Wizard of Oz', 'Treasure Island', 'Robinson Crusoe',
+    'Moby-Dick', 'Romeo and Juliet', 'Hamlet', 'Frankenstein', 'Dracula', 'The Hobbit', 'The Lord of the Rings',
+    'Harry Potter', 'The Hunger Games', 'Twilight', 'Little Women', 'Pride and Prejudice', 'Of Mice and Men',
+    'The Great Gatsby', 'To Kill a Mockingbird', 'Gulliver\'s Travels', 'The Jungle Book', 'Peter Rabbit',
+    'Goodnight Moon', 'Curious George', 'Diary of a Wimpy Kid', 'Matilda', 'Charlie and the Chocolate Factory',
+    'The Lion, the Witch and the Wardrobe', 'Winnie-the-Pooh', 'The Very Busy Spider', 'Around the World in 80 Days',
+    'The Odyssey', 'Don Quixote', 'Jurassic Park', 'Oliver Twist'] },
+  { id: 'tales', cluster: 'Movies, TV & books', name: 'Fairy tales & legends', on: false, words: [
     'Goldilocks', 'Little Red Riding Hood', 'Jack and the Beanstalk', 'The Three Little Pigs', 'Sleeping Beauty',
     'Rapunzel', 'Hansel and Gretel', 'Snow White', 'The Tortoise and the Hare', 'The Boy Who Cried Wolf',
     'King Arthur', 'Sword in the stone', 'Medusa', 'Hercules', 'Bigfoot', 'Loch Ness Monster', 'Unicorn',
